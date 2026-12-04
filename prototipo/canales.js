@@ -1,6 +1,6 @@
 /* Flujos por canal: primero se escoge el tipo de pedido, después el camino se arma
    según las respuestas (variables). Cada paso dice quién lo hace y qué hace el sistema solo.
-   Los pasos marcados "pizarra" vienen de la pizarra del equipo; los "propuesta" hay que confirmarlos. */
+   Los pasos marcados "pizarra" vienen de la pizarra del equipo; los "propuesta" hay que confirmarlos; "ok" = confirmado por el equipo (B2B y Consignación, 4 dic 2026). */
 
 const AREAS_C = {
   Cliente:{c:'#6b7280', bg:'#f0f1f3'}, Ventas:{c:'#385568', bg:'#e6edf1'}, Bodega:{c:'#3f7a52', bg:'#e5f1e8'},
@@ -17,11 +17,11 @@ const CANALES = {
       {t:'Llega el pedido', a:'Ventas', d:'Por WhatsApp, correo o en persona.', auto:'Busca si el cliente ya existe o le crea su código (B2B-GT-0012).', de:'pizarra'},
       {t:'Entender qué necesita', a:'Ventas', d:'Producto, cantidad, fecha de entrega, logo o arte, dónde se entrega.', auto:'Sugiere la ficha técnica más parecida.', de:'pizarra'},
       {t:'¿Hay en bodega? ¿Alcanza el material?', a:'Bodega', d:'Se revisa con la ficha: cuánta tela, avíos y DTF lleva.', auto:'Calcula el material de toda la orden y lo compara con la bodega.', de:'pizarra', pregunta:'material'},
-      {t:'Pedir precio del material que falta', a:'Bodega', d:'Se cotiza con el proveedor y se anota cuánto tarda en llegar.', auto:'Suma los días de entrega del proveedor a la fecha.', de:'propuesta', si:v=>!v.material, motivo:'Se agrega porque no alcanza el material.'},
+      {t:'Pedir precio del material que falta', a:'Bodega', d:'Se cotiza con el proveedor y se anota cuánto tarda en llegar.', auto:'Suma los días de entrega del proveedor a la fecha.', de:'ok', si:v=>!v.material, motivo:'Se agrega porque no alcanza el material.'},
       {t:'¿Hay equipo y capacidad?', a:'Taller', d:'¿Cuántas personas y cuántos días? ¿Choca con otra producción?', auto:'Calcula las horas con la ficha y las compara con las OP que ya están.', de:'pizarra', pregunta:'capacidad'},
-      {t:'Proponer otra fecha o apoyo extra', a:'Coordinación', d:'Mover la fecha con el cliente, o traer apoyo sin subir la planilla fija.', auto:'Muestra la primera fecha posible.', de:'propuesta', si:v=>!v.capacidad, motivo:'Se agrega porque no hay capacidad para la fecha.'},
+      {t:'Proponer otra fecha o apoyo extra', a:'Coordinación', d:'Mover la fecha con el cliente, o traer apoyo sin subir la planilla fija.', auto:'Muestra la primera fecha posible.', de:'ok', si:v=>!v.capacidad, motivo:'Se agrega porque no hay capacidad para la fecha.'},
       {t:'Cotización', a:'Ventas', d:'Se manda al cliente con fecha de entrega y condiciones (50 % de anticipo).', auto:'Precio desde la ficha: material + mano de obra + margen.', de:'pizarra', pregunta:'acepta'},
-      {t:'Se cierra: el cliente no acepta', a:'Ventas', d:'Se anota por qué (precio, fecha, otro) para aprender.', auto:'Lo guarda en el historial del cliente.', de:'propuesta', si:v=>!v.acepta, motivo:'Se agrega porque el cliente no aceptó.', fin:true},
+      {t:'Se cierra: el cliente no acepta', a:'Ventas', d:'Se anota por qué (precio, fecha, otro) para aprender.', auto:'Lo guarda en el historial del cliente.', de:'ok', si:v=>!v.acepta, motivo:'Se agrega porque el cliente no aceptó.', fin:true},
       {t:'OM · orden de muestra', a:'Taller', d:'Se hace una muestra y el cliente la aprueba.', auto:'Arma la OM con la ficha y le avisa al taller.', de:'pizarra', si:v=>v.acepta&&!v.repite, salta:'Se salta: el cliente ya conoce el producto.'},
       {t:'Compra + 50 % de anticipo', a:'Finanzas', d:'Se cobra el anticipo y se compra lo que falta.', auto:'La OP queda bloqueada hasta que entra el anticipo.', de:'pizarra', si:v=>v.acepta, compra:v=>!v.material},
       {t:'OP · orden de producción', a:'Taller', d:'Corte, costura, serigrafía o DTF, control de calidad.', auto:'Saca el material de bodega y lleva el avance por etapa.', de:'pizarra', si:v=>v.acepta},
@@ -44,20 +44,20 @@ const CANALES = {
       {t:'OP · orden de producción', a:'Taller', d:'Producción de la cantidad acordada.', auto:'Saca el material de bodega y lleva el avance.', de:'pizarra'},
       {t:'A la tienda y a Shopify', a:'Bodega', d:'Etiquetas con código, precio y a la estantería.', auto:'Suma las existencias en B-6 y en Shopify.', de:'sistema'}
     ]},
-  consigna:{ ic:'🤝', t:'Consignación', d:'Dejamos piezas en tiendas aliadas; pagan solo lo que venden.', ej:'Ej. 22 piezas en una tienda de Antigua', propuesta:true,
+  consigna:{ ic:'🤝', t:'Consignación', d:'Dejamos piezas en tiendas aliadas; pagan solo lo que venden.', ej:'Ej. 22 piezas en una tienda de Antigua',
     vars:[
       ['stock','¿Hay piezas en bodega para mandar?', true],
       ['vendio','¿La tienda vendió algo en este corte?', true],
       ['sobra','¿Quedaron piezas sin vender al final del acuerdo?', false]],
     pasos:[
-      {t:'Acuerdo con la tienda', a:'Ventas', d:'Comisión, cada cuánto se hace el corte, plazo y qué pasa con lo que no se vende.', auto:'Guarda el acuerdo y pone los cortes en el calendario.', de:'propuesta'},
-      {t:'Revisar bodega', a:'Bodega', d:'¿Hay piezas para mandar?', auto:'Revisa B-6.', de:'propuesta', pregunta:'stock'},
-      {t:'Producir lo que falta', a:'Taller', d:'OP corta para completar el pedido de la tienda.', auto:'Crea la OP con lo que falta.', de:'propuesta', si:v=>!v.stock, motivo:'Se agrega porque no hay piezas en bodega.'},
-      {t:'Entregar con constancia', a:'Bodega', d:'Se cuenta, se fotografía y la tienda firma. Las piezas siguen siendo nuestras.', auto:'Pasa las piezas a "en consignación" con el nombre de la tienda.', de:'propuesta'},
-      {t:'Corte: la tienda reporta lo vendido', a:'Ventas', d:'Cada corte, la tienda dice cuánto vendió.', auto:'Le manda el recordatorio a la tienda el día del corte.', de:'propuesta', pregunta:'vendio'},
-      {t:'Facturar y cobrar lo vendido', a:'Finanzas', d:'Factura por lo vendido menos la comisión.', auto:'Calcula el monto y manda recordatorios.', de:'propuesta', si:v=>v.vendio, salta:'Se salta: no hubo ventas en este corte.'},
-      {t:'Reponer piezas', a:'Bodega', d:'Mandar lo que se vendió para que la tienda no se quede vacía.', auto:'Sugiere qué reponer según lo vendido.', de:'propuesta', si:v=>v.vendio, salta:'Se salta: no se vendió nada.'},
-      {t:'Recoger lo que no se vendió', a:'Bodega', d:'Al terminar el acuerdo, se cuenta y se firma el regreso.', auto:'Regresa las piezas a B-6 con constancia.', de:'propuesta', si:v=>v.sobra, motivo:'Se agrega porque quedaron piezas sin vender.'}
+      {t:'Acuerdo con la tienda', a:'Ventas', d:'Comisión, cada cuánto se hace el corte, plazo y qué pasa con lo que no se vende.', auto:'Guarda el acuerdo y pone los cortes en el calendario.', de:'ok'},
+      {t:'Revisar bodega', a:'Bodega', d:'¿Hay piezas para mandar?', auto:'Revisa B-6.', de:'ok', pregunta:'stock'},
+      {t:'Producir lo que falta', a:'Taller', d:'OP corta para completar el pedido de la tienda.', auto:'Crea la OP con lo que falta.', de:'ok', si:v=>!v.stock, motivo:'Se agrega porque no hay piezas en bodega.'},
+      {t:'Entregar con constancia', a:'Bodega', d:'Se cuenta, se fotografía y la tienda firma. Las piezas siguen siendo nuestras.', auto:'Pasa las piezas a "en consignación" con el nombre de la tienda.', de:'ok'},
+      {t:'Corte: la tienda reporta lo vendido', a:'Ventas', d:'Cada corte, la tienda dice cuánto vendió.', auto:'Le manda el recordatorio a la tienda el día del corte.', de:'ok', pregunta:'vendio'},
+      {t:'Facturar y cobrar lo vendido', a:'Finanzas', d:'Factura por lo vendido menos la comisión.', auto:'Calcula el monto y manda recordatorios.', de:'ok', si:v=>v.vendio, salta:'Se salta: no hubo ventas en este corte.'},
+      {t:'Reponer piezas', a:'Bodega', d:'Mandar lo que se vendió para que la tienda no se quede vacía.', auto:'Sugiere qué reponer según lo vendido.', de:'ok', si:v=>v.vendio, salta:'Se salta: no se vendió nada.'},
+      {t:'Recoger lo que no se vendió', a:'Bodega', d:'Al terminar el acuerdo, se cuenta y se firma el regreso.', auto:'Regresa las piezas a B-6 con constancia.', de:'ok', si:v=>v.sobra, motivo:'Se agrega porque quedaron piezas sin vender.'}
     ]}
 };
 
