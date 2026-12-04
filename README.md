@@ -17,7 +17,7 @@ Arriba, en **"Ver como"**, se cambia el área (Administración, Ventas y costos,
 
 | Módulo | Qué muestra |
 |---|---|
-| Flujo | El proceso completo de punta a punta, con conectores lógicos y una simulación sí / no |
+| Flujos | Primero el tipo de pedido (B2B, Retail, Consignación); el camino cambia con respuestas sí / no y se puede ver por área. El diagrama completo queda en "Ver el diagrama completo" |
 | Modo guiado · Tu día | Para quien empieza con la computadora: "Empieza aquí" y una pregunta por pantalla |
 | Bodega | Camino del material: Entra → Se guarda → Sale → Revisar · B-1 a B-7 · códigos de barras |
 | Entregas | Contar, revisar, fotos y firma de quien recibe · constancias · reclamos contra la constancia |
@@ -52,6 +52,7 @@ prototipo/
   guiado.js      modo guiado y asistentes paso a paso
   pasos.js       pantallas por pasos de Bodega y Finanzas
   entregas.js    entregas, constancias y reclamos
+  canales.js     flujos por canal con variables sí / no
 ```
 
 Cada archivo extiende al anterior, así que el orden de carga en `index.html` importa.

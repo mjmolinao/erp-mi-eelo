@@ -180,6 +180,6 @@ V.adrian = () => _adr4().replace('<h2>8 · Prioridad', `<h2>8 · Entregas, const
 /* aviso visible: módulo nuevo */
 const _renderE = render;
 render = function(){ _renderE(); const r=(location.hash||'').slice(1);
-  if(!r.startsWith('entregas') && r!=='guia' && !document.querySelector('#app .e-nuevo')) document.querySelector('#app').insertAdjacentHTML('afterbegin', `<button class="e-nuevo no-print" onclick="go('entregas')"><span>✨ Nuevo</span><b>Entregas, constancias y reclamos</b><small>contar · fotos · firma de quien recibe</small><u>Abrir →</u></button>`);
+  if(!r.startsWith('entregas') && !r.startsWith('flujo') && r!=='adrian' && r!=='guia' && !document.querySelector('#app .e-nuevo')) document.querySelector('#app').insertAdjacentHTML('afterbegin', `<button class="e-nuevo no-print" onclick="go('entregas')"><span>✨ Nuevo</span><b>Entregas, constancias y reclamos</b><small>contar · fotos · firma de quien recibe</small><u>Abrir →</u></button>`);
   document.querySelectorAll('a[href="#entregas"]').forEach(a=>a.classList.add('e-navnuevo')); };
 render();
