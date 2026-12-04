@@ -417,6 +417,31 @@ nav a.e-navnuevo{background:#fbe9e0!important;outline:2px solid var(--giro);bord
 .cn-paso.atenuado{opacity:.35}
 .cn-otros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}.cn-otros>span{color:var(--tx2);font-size:.88rem}
 @media (max-width:620px){.cn-var{flex-direction:column;align-items:flex-start}.cn-sn{align-self:stretch}.cn-sn button{flex:1;padding:12px}.cn-tile{min-height:0}}
+
+/* producción por línea */
+.hub-pasos.p5{grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr}.hub-pasos.p3{grid-template-columns:1fr 22px 1fr 22px 1fr}
+@media (max-width:1280px){.hub-pasos.p5{grid-template-columns:1fr 1fr 1fr}.hub-pasos.p5 .hub-flecha{display:none}}
+@media (max-width:1000px){.hub-pasos.p5,.hub-pasos.p3{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.hub-pasos.p5,.hub-pasos.p3{grid-template-columns:1fr}}
+.pr-lineas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 16px}
+.pr-lcard{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line,#e5e1da);border-radius:14px;padding:12px 14px}
+.pr-lcard>span{font-size:26px;line-height:1}.pr-lcard small{display:block;margin-top:3px;font-size:.85rem}
+.pr-dos{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.pr-lin{font-size:1.05rem;margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pr-big{font-size:1.05rem;margin:8px 0 6px}.pr-big b{font-size:1.3rem}
+.pr-bar{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin:4px 0 8px}.pr-bar i{display:block;height:100%;background:#3f7a52;border-radius:99px}
+.pr-bar i.amar{background:#d9a21b}.pr-bar i.rojo{background:#c0392b}.pr-bar i.gris{background:#9aa0a6}
+.pr-t{width:100%;border-collapse:collapse;font-size:.92rem}.pr-t th{text-align:left;font-weight:600;color:#777;font-size:.8rem;padding:6px 6px;border-bottom:1px solid #eee}
+.pr-t td{padding:7px 6px;border-bottom:1px solid #f2f2f2}.pr-t tr[onclick]{cursor:pointer}.pr-t tr[onclick]:hover td{background:#faf7f2}
+.pr-op{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f2f2f2;cursor:pointer}.pr-op small{display:block;color:#777}
+.pr-fila{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:6px 0}.pr-fila .pr-bar{grid-column:1/-1;margin:0}
+.pr-rev{margin-bottom:12px}.pr-rev-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}.pr-rev-h small{display:block;color:#777}
+.pr-per{background:#f3e9f6;color:#7a4f8c;font-weight:700;border-radius:10px;padding:8px 10px;white-space:nowrap}
+.pr-rev-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pr-hall{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #eee;border-left:5px solid #d9a21b;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.pr-hall.rojo{border-left-color:#c0392b}.pr-hall>div{flex:1}.pr-hall small{display:block;color:#666;margin-top:2px}.pr-hic{font-size:24px}
+@media (max-width:760px){.pr-dos,.pr-lineas{grid-template-columns:1fr}.pr-hall{flex-wrap:wrap}.pr-hall .btn{width:100%}}
+@media (max-width:620px){.pr-rev-b{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -450,16 +475,17 @@ nav a.e-navnuevo{background:#fbe9e0!important;outline:2px solid var(--giro);bord
 <div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
 
-<script src="datos.js?v=22"></script>
-<script src="datos2.js?v=22"></script>
-<script src="app.js?v=22"></script>
-<script src="modulos.js?v=22"></script>
-<script src="flujo.js?v=22"></script>
-<script src="arte.js?v=22"></script>
-<script src="v2.js?v=22"></script>
-<script src="guiado.js?v=22"></script>
-<script src="pasos.js?v=22"></script>
-<script src="entregas.js?v=22"></script>
-<script src="canales.js?v=22"></script>
+<script src="datos.js?v=23"></script>
+<script src="datos2.js?v=23"></script>
+<script src="app.js?v=23"></script>
+<script src="modulos.js?v=23"></script>
+<script src="flujo.js?v=23"></script>
+<script src="arte.js?v=23"></script>
+<script src="v2.js?v=23"></script>
+<script src="guiado.js?v=23"></script>
+<script src="pasos.js?v=23"></script>
+<script src="entregas.js?v=23"></script>
+<script src="canales.js?v=23"></script>
+<script src="produccion.js?v=23"></script>
 </body>
 </html>

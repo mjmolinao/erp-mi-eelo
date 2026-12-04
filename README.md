@@ -53,6 +53,7 @@ prototipo/
   pasos.js       pantallas por pasos de Bodega y Finanzas
   entregas.js    entregas, constancias y reclamos
   canales.js     flujos por canal con variables sí / no
+  produccion.js  Taller textil (por hora) y Manufactura (por pieza): planificar, anotar, revisar, pagar, analizar
 ```
 
 Cada archivo extiende al anterior, así que el orden de carga en `index.html` importa.
